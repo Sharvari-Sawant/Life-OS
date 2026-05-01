@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Life OS">
+<title>Life OS — Shar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sage:#4a7c6f;--sage-l:#e8f0ee;--sage-m:#b8d4cc;
+  --blush:#c4785a;--blush-l:#f7ece6;
+  --gold:#b89a6a;--gold-l:#f5f0e8;
+  --ink:#1c2b2a;--ink-m:#4a5c5a;--ink-l:#8a9b99;
+  --bg:#f9f7f4;--white:#ffffff;
+  --border:rgba(74,124,111,0.12);--border-m:rgba(74,124,111,0.22);
+  --r:14px;--rs:10px;
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'Jost',sans-serif;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+
+/* HEADER */
+.header{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:1rem 1.5rem 0;flex-shrink:0;
+}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.logo{font-family:var(--font-display);font-size:1.6rem;font-weight:400;color:var(--sage);letter-spacing:-0.5px}
+.logo em{font-style:italic;color:var(--blush)}
+.date-info{text-align:right}
+.date-day{font-size:11px;color:var(--ink-l);font-weight:500;letter-spacing:0.08em;text-transform:uppercase}
+.date-full{font-family:var(--font-display);font-size:1rem;color:var(--ink-m)}
+
+/* NAV */
+.nav{display:flex;gap:2px;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{
+  font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:0.04em;
+  padding:8px 14px;border:none;background:transparent;color:var(--ink-l);
+  cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;
+}
+.nav-btn:hover{color:var(--sage)}
+.nav-btn.active{color:var(--sage);border-bottom-color:var(--sage)}
+
+/* MAIN SCROLL */
+.main{flex:1;overflow-y:auto;padding:1.5rem;scrollbar-width:thin;scrollbar-color:var(--sage-m) transparent}
+
+/* SECTIONS */
+.section{display:none;max-width:600px;margin:0 auto}
+.section.visible{display:block}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.card-header{display:flex;align-items:baseline;gap:10px;margin-bottom:1rem}
+.card-icon{font-size:16px}
+.card-title{font-family:var(--font-display);font-size:1.3rem;font-weight:400;color:var(--ink)}
+.card-sub{font-size:11px;color:var(--ink-l);margin-left:auto;font-weight:500}
+
+/* FORM ELEMENTS */
+label{font-size:11px;font-weight:500;color:var(--ink-l);letter-spacing:0.06em;text-transform:uppercase;display:block;margin-bottom:6px;margin-top:1rem}
+label:first-child{margin-top:0}
+textarea,input[type=text],input[type=number],select{
+  width:100%;font-family:var(--font-body);font-size:14px;
+  border:1px solid var(--border);border-radius:var(--rs);
+  padding:9px 12px;background:var(--bg);color:var(--ink);
+  outline:none;transition:border 0.2s;resize:vertical;
+}
+textarea:focus,input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--sage)}
+textarea{min-height:80px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a7c6f' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+
+/* BUTTONS */
+.btn-primary{
+  width:100%;padding:12px;border-radius:var(--rs);border:none;
+  background:var(--sage);color:white;font-family:var(--font-body);
+  font-size:13px;font-weight:500;cursor:pointer;margin-top:1rem;
+  letter-spacing:0.04em;transition:opacity 0.2s;
+}
+.btn-primary:hover{opacity:0.85}
+.btn-sm{
+  padding:7px 14px;border-radius:8px;border:1px solid var(--border);
+  background:var(--bg);color:var(--ink-m);font-family:var(--font-body);
+  font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;
+}
+.btn-sm:hover{background:var(--sage-l);border-color:var(--sage-m);color:var(--sage)}
+.btn-icon{background:none;border:none;cursor:pointer;color:var(--ink-l);font-size:14px;padding:4px;transition:color 0.2s}
+.btn-icon:hover{color:var(--blush)}
+
+/* MOOD SELECTOR */
+.mood-grid{display:flex;gap:8px;margin-top:6px}
+.mood-opt{
+  flex:1;padding:10px 4px;border:1px solid var(--border);border-radius:var(--rs);
+  background:var(--bg);cursor:pointer;text-align:center;transition:all 0.2s;
+}
+.mood-opt span:first-child{display:block;font-size:20px;margin-bottom:2px}
+.mood-opt span:last-child{font-size:10px;color:var(--ink-l);font-weight:500}
+.mood-opt:hover,.mood-opt.sel{border-color:var(--sage-m);background:var(--sage-l)}
+.mood-opt.sel span:last-child{color:var(--sage)}
+
+/* ENERGY */
+.energy-grid{display:flex;gap:6px;margin-top:6px}
+.energy-opt{
+  flex:1;padding:8px 4px;border:1px solid var(--border);border-radius:8px;
+  background:var(--bg);cursor:pointer;text-align:center;font-size:11px;
+  font-weight:500;color:var(--ink-l);transition:all 0.2s;
+}
+.energy-opt:hover,.energy-opt.sel{background:var(--blush);color:white;border-color:var(--blush)}
+
+/* CHECKLIST */
+.check-item{
+  display:flex;align-items:center;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--border);
+}
+.check-item:last-child{border-bottom:none}
+.check-box{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--sage-m);
+  cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;background:transparent;
+}
+.check-box.done{background:var(--sage);border-color:var(--sage)}
+.check-box.done::after{content:'';width:5px;height:8px;border:2px solid white;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px);display:block}
+.check-label{flex:1;font-size:14px;color:var(--ink);transition:all 0.2s}
+.check-label.done{text-decoration:line-through;color:var(--ink-l)}
+.check-del{opacity:0;transition:opacity 0.2s}
+.check-item:hover .check-del{opacity:1}
+
+/* PRIORITY ROWS */
+.priority-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.priority-num{
+  width:22px;height:22px;border-radius:50%;background:var(--gold-l);
+  color:var(--gold);font-size:11px;font-weight:500;display:flex;
+  align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(184,154,106,0.3);
+}
+.priority-row input{flex:1}
+
+/* TASK LIST */
+.task-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.tag-pill{
+  font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid var(--border);
+  background:var(--bg);color:var(--ink-l);cursor:pointer;font-weight:500;
+  transition:all 0.2s;font-family:var(--font-body);
+}
+.tag-pill.active{background:var(--sage);color:white;border-color:var(--sage)}
+.tag-pill:hover:not(.active){background:var(--sage-l);color:var(--sage)}
+
+.add-task-row{display:flex;gap:8px;margin-bottom:1rem}
+.add-task-row input{flex:1}
+.add-task-row select{width:130px}
+
+.task-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);
+  margin-bottom:6px;transition:all 0.2s;
+}
+.task-item.done-task{opacity:0.45}
+.task-item.done-task .task-text{text-decoration:line-through}
+.task-text{flex:1;font-size:13px;color:var(--ink)}
+.task-area-tag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;background:var(--sage-l);color:var(--sage)}
+.task-area-tag.Health{background:#e8f0f5;color:#3a6a8a}
+.task-area-tag.Finance{background:#f0ede8;color:#7a6040}
+.task-area-tag.Home{background:#f0ece8;color:#8a5a3a}
+.task-area-tag.Passion{background:#ede8f0;color:#6a3a8a}
+.task-area-tag.Relationships{background:#f0e8ec;color:#8a3a5a}
+.task-area-tag.Personal{background:#e8f0e8;color:#3a7a3a}
+
+/* HABITS */
+.habit-item{background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:8px}
+.habit-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.habit-name{flex:1;font-size:14px;font-weight:500;color:var(--ink)}
+.streak-badge{
+  font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;
+  background:var(--gold-l);color:var(--gold);border:1px solid rgba(184,154,106,0.3);
+}
+.habit-week{display:flex;gap:5px}
+.habit-day{
+  flex:1;height:32px;border-radius:6px;border:1px solid var(--border);
+  background:var(--white);cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:9px;font-weight:500;color:var(--ink-l);
+  transition:all 0.2s;flex-direction:column;gap:1px;
+}
+.habit-day.done{background:var(--sage);border-color:var(--sage);color:white}
+.habit-day.today{border-color:var(--sage-m);font-weight:700}
+.habit-day span:first-child{font-size:8px}
+
+/* WINS */
+.win-item{
+  padding:1rem 1.25rem;background:var(--bg);border-radius:var(--rs);
+  border:1px solid var(--border);margin-bottom:8px;border-left:3px solid var(--gold);
+}
+.win-text{font-size:14px;color:var(--ink);margin-bottom:6px;line-height:1.5}
+.win-meta{display:flex;gap:8px;align-items:center}
+.win-date{font-size:11px;color:var(--ink-l)}
+.win-tag{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--gold-l);color:var(--gold);font-weight:500}
+
+/* RATING */
+.rating-row{display:flex;gap:8px;margin-top:6px}
+.star-btn{
+  width:36px;height:36px;border-radius:8px;border:1px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:14px;display:flex;
+  align-items:center;justify-content:center;transition:all 0.2s;font-family:var(--font-body);color:var(--ink-l);font-weight:500;
+}
+.star-btn.sel{background:var(--gold-l);border-color:var(--gold);color:var(--gold)}
+
+/* AFFIRMATION */
+.affirmation-display{
+  font-family:var(--font-display);font-size:1.4rem;font-style:italic;
+  color:var(--sage);text-align:center;padding:1.5rem 1rem;
+  border:1px solid var(--sage-m);border-radius:var(--r);
+  background:var(--sage-l);line-height:1.5;margin-bottom:1rem;
+}
+
+/* LOG HISTORY */
+.log-entry{padding:.75rem 1rem;background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);margin-bottom:6px}
+.log-date{font-size:10px;font-weight:500;color:var(--ink-l);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}
+.log-text{font-size:13px;color:var(--ink);line-height:1.5}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:white;font-size:13px;padding:10px 20px;
+  border-radius:20px;transition:transform 0.3s;z-index:999;font-family:var(--font-body);
+  white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ADD ITEM ROW */
+.add-row{display:flex;gap:8px;margin-top:8px}
+.add-row input{flex:1}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:2rem 1rem;color:var(--ink-l);font-size:13px}
+.empty span{display:block;font-size:24px;margin-bottom:8px}
+
+/* SECTION HEADER */
+.section-hero{margin-bottom:1.5rem}
+.section-hero h1{font-family:var(--font-display);font-size:2rem;font-weight:400;color:var(--ink);margin-bottom:4px}
+.section-hero p{font-size:13px;color:var(--ink-l)}
+
+.divider{height:1px;background:var(--border);margin:1rem 0}
+
+/* EDIT BADGE */
+.edit-btn{font-size:11px;color:var(--sage);background:none;border:none;cursor:pointer;font-family:var(--font-body);font-weight:500;padding:0}
+
+/* INLINE ADD */
+.inline-add{display:flex;gap:8px;margin-top:8px}
+.inline-add input{flex:1;font-size:13px;padding:7px 10px}
+.inline-add button{padding:7px 14px;border-radius:8px;border:none;background:var(--sage);color:white;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:500}
+
+/* GOALS */
+.goal-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);margin-bottom:1rem;overflow:hidden}
+.goal-header{padding:1rem 1.25rem;cursor:pointer;display:flex;align-items:center;gap:10px}
+.goal-area-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.goal-title{flex:1;font-family:var(--font-display);font-size:1.1rem;font-weight:400;color:var(--ink)}
+.goal-pct{font-size:12px;font-weight:500;color:var(--ink-l)}
+.goal-chevron{font-size:12px;color:var(--ink-l);transition:transform 0.2s}
+.goal-card.open .goal-chevron{transform:rotate(90deg)}
+.progress-bar{height:4px;background:var(--sage-l);border-radius:2px;margin:0 1.25rem 0}
+.progress-fill{height:100%;border-radius:2px;background:var(--sage);transition:width 0.4s}
+.goal-body{padding:1rem 1.25rem;border-top:1px solid var(--border);display:none}
+.goal-card.open .goal-body{display:block}
+.project-item{background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);margin-bottom:8px;overflow:hidden}
+.project-header{padding:.75rem 1rem;display:flex;align-items:center;gap:8px;cursor:pointer}
+.project-name{flex:1;font-size:13px;font-weight:500;color:var(--ink)}
+.project-pct{font-size:11px;color:var(--ink-l)}
+.project-tasks{padding:0 1rem .75rem;display:none}
+.project-item.open .project-tasks{display:block}
+.goal-task-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.goal-task-item:last-child{border-bottom:none}
+.goal-task-text{flex:1;font-size:13px;color:var(--ink)}
+.goal-task-text.done{text-decoration:line-through;color:var(--ink-l)}
+.area-color-Work{background:#4a7c6f}.area-color-Health{background:#3a6a8a}.area-color-Finance{background:#7a6040}
+.area-color-Home{background:#8a5a3a}.area-color-Passion{background:#6a3a8a}.area-color-Relationships{background:#8a3a5a}.area-color-Personal{background:#3a7a3a}
+
+/* HEALTH */
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.metric-card{background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);padding:.9rem 1rem}
+.metric-label{font-size:10px;font-weight:500;color:var(--ink-l);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}
+.metric-val{font-family:var(--font-display);font-size:1.6rem;color:var(--sage)}
+.metric-unit{font-size:11px;color:var(--ink-l)}
+.log-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.log-row input{flex:1}
+.log-row .btn-sm{flex-shrink:0}
+.health-log-list{margin-top:8px}
+.health-log-item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.health-log-item:last-child{border-bottom:none}
+.health-log-val{font-weight:500;color:var(--sage)}
+.health-log-date{font-size:11px;color:var(--ink-l)}
+.mood-trend{display:flex;gap:4px;margin-top:8px;align-items:flex-end;height:60px}
+.mood-bar{flex:1;border-radius:4px 4px 0 0;background:var(--sage-m);min-height:4px;transition:height 0.3s}
+
+/* FINANCE */
+.finance-tabs{display:flex;gap:4px;margin-bottom:1.25rem}
+.fin-tab{font-size:12px;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--ink-l);cursor:pointer;font-family:var(--font-body);font-weight:500;transition:all 0.2s}
+.fin-tab.active{background:var(--sage);color:white;border-color:var(--sage)}
+.fin-panel{display:none}
+.fin-panel.active{display:block}
+.budget-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.budget-label{font-size:13px;color:var(--ink);flex:1}
+.budget-bar-wrap{flex:2;height:8px;background:var(--sage-l);border-radius:4px;overflow:hidden}
+.budget-bar-fill{height:100%;border-radius:4px;background:var(--sage);transition:width 0.4s}
+.budget-bar-fill.warn{background:var(--gold)}
+.budget-bar-fill.over{background:var(--blush)}
+.budget-amt{font-size:12px;font-weight:500;color:var(--ink-l);white-space:nowrap;min-width:80px;text-align:right}
+.expense-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.expense-item:last-child{border-bottom:none}
+.expense-cat{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--sage-l);color:var(--sage);font-weight:500}
+.expense-amt{font-weight:500;color:var(--ink);margin-left:auto}
+.expense-date{font-size:11px;color:var(--ink-l)}
+.savings-goal{background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);padding:1rem;margin-bottom:8px}
+.savings-name{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.savings-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-l);margin-bottom:6px}
+.alert-banner{background:var(--blush-l);border:1px solid rgba(196,120,90,0.3);border-radius:var(--rs);padding:.75rem 1rem;margin-bottom:8px;font-size:13px;color:var(--blush);display:flex;align-items:center;gap:8px}
+
+/* ANALYTICS */
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.stat-card{background:var(--white);border-radius:var(--rs);border:1px solid var(--border);padding:1rem;text-align:center}
+.stat-num{font-family:var(--font-display);font-size:2rem;color:var(--sage);line-height:1}
+.stat-label{font-size:11px;color:var(--ink-l);font-weight:500;margin-top:4px;letter-spacing:0.04em}
+.stat-sub{font-size:10px;color:var(--ink-l);margin-top:2px}
+.chart-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.chart-bar-label{font-size:12px;color:var(--ink-m);width:70px;flex-shrink:0;text-align:right}
+.chart-bar-track{flex:1;height:10px;background:var(--sage-l);border-radius:5px;overflow:hidden}
+.chart-bar-fill{height:100%;border-radius:5px;background:var(--sage);transition:width 0.5s}
+.chart-bar-val{font-size:11px;color:var(--ink-l);width:30px;flex-shrink:0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
+.cal-day{aspect-ratio:1;border-radius:4px;background:var(--sage-l);cursor:default;position:relative;display:flex;align-items:center;justify-content:center}
+.cal-day.active{background:var(--sage)}
+.cal-day.today{outline:2px solid var(--blush);outline-offset:-2px}
+.cal-day-num{font-size:9px;color:var(--ink-l)}
+.cal-day.active .cal-day-num{color:white}
+.cal-label{font-size:9px;color:var(--ink-l);text-align:center}
+.week-labels{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px}
+.area-bar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.area-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.heatmap-row{display:flex;gap:3px;margin-bottom:3px;align-items:center}
+.heatmap-label{font-size:10px;color:var(--ink-l);width:90px;flex-shrink:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.heatmap-cell{width:16px;height:16px;border-radius:3px;background:var(--sage-l);flex-shrink:0}
+.heatmap-cell.d1{background:#b8d4cc}.heatmap-cell.d2{background:#7ab5a8}.heatmap-cell.d3{background:#4a9a8a}.heatmap-cell.d4{background:#2a7a6a}.heatmap-cell.d5{background:var(--sage)}
+.insight-card{background:var(--sage-l);border-radius:var(--rs);padding:.9rem 1rem;margin-bottom:8px;border-left:3px solid var(--sage)}
+.insight-text{font-size:13px;color:var(--ink);line-height:1.5}
+
+/* VISION BOARD */
+.vision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:1rem}
+.vision-item{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:var(--bg);border:1px solid var(--border);cursor:pointer}
+.vision-item img{width:100%;height:100%;object-fit:cover;display:block}
+.vision-caption{position:absolute;bottom:0;left:0;right:0;background:rgba(28,43,42,0.7);color:white;font-size:11px;padding:6px 8px;font-family:var(--font-body)}
+.vision-del{position:absolute;top:6px;right:6px;background:rgba(28,43,42,0.6);color:white;border:none;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s}
+.vision-item:hover .vision-del{opacity:1}
+.vision-upload{border:2px dashed var(--sage-m);border-radius:var(--r);padding:2rem;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--sage-l)}
+.vision-upload:hover{border-color:var(--sage);background:var(--sage-l)}
+.vision-upload-icon{font-size:28px;margin-bottom:8px}
+.vision-upload-text{font-size:13px;color:var(--sage);font-weight:500}
+.vision-upload-sub{font-size:11px;color:var(--ink-l);margin-top:4px}
+
+/* TRAVEL */
+.travel-item{background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:8px}
+.travel-header{display:flex;align-items:center;gap:10px}
+.travel-flag{font-size:20px}
+.travel-name{flex:1;font-size:14px;font-weight:500;color:var(--ink)}
+.travel-status{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:500;cursor:pointer}
+.travel-status.wishlist{background:var(--sage-l);color:var(--sage)}
+.travel-status.planned{background:var(--gold-l);color:var(--gold)}
+.travel-status.done{background:#e8f5e8;color:#3a7a3a}
+.travel-notes{font-size:12px;color:var(--ink-l);margin-top:6px;line-height:1.5}
+.travel-dates{font-size:11px;color:var(--ink-l);margin-top:4px}
+
+/* BUCKET LIST */
+.bucket-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.bucket-item:last-child{border-bottom:none}
+.bucket-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;margin-top:1px}
+.bucket-check.done{background:var(--gold);border-color:var(--gold)}
+.bucket-check.done::after{content:'';width:5px;height:8px;border:2px solid white;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px);display:block}
+.bucket-content{flex:1}
+.bucket-text{font-size:14px;color:var(--ink);line-height:1.4}
+.bucket-text.done{text-decoration:line-through;color:var(--ink-l)}
+.bucket-meta{display:flex;gap:8px;align-items:center;margin-top:4px}
+.bucket-cat{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--gold-l);color:var(--gold);font-weight:500}
+.bucket-year{font-size:10px;color:var(--ink-l)}
+
+/* REMINDERS */
+.reminder-item{background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);padding:.9rem 1.25rem;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.reminder-time{font-family:var(--font-display);font-size:1.2rem;color:var(--sage);flex-shrink:0;min-width:55px}
+.reminder-label{flex:1;font-size:13px;color:var(--ink)}
+.reminder-days{font-size:10px;color:var(--ink-l);margin-top:2px}
+.reminder-toggle{width:40px;height:22px;border-radius:11px;background:var(--sage-l);border:1px solid var(--sage-m);cursor:pointer;position:relative;transition:background 0.2s;flex-shrink:0}
+.reminder-toggle.on{background:var(--sage)}
+.reminder-toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:white;top:2px;left:2px;transition:transform 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.reminder-toggle.on::after{transform:translateX(18px)}
+.notif-banner{background:var(--gold-l);border:1px solid rgba(184,154,106,0.3);border-radius:var(--rs);padding:.9rem 1rem;margin-bottom:1rem;font-size:13px;color:var(--gold);display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">Life <em>OS</em></div>
+    <div class="date-info">
+      <div class="date-day" id="dayName"></div>
+      <div class="date-full" id="dateStr"></div>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn active" onclick="show('morning')">🌅 Morning</button>
+    <button class="nav-btn" onclick="show('evening')">🌙 Evening</button>
+    <button class="nav-btn" onclick="show('tasks')">✅ Tasks</button>
+    <button class="nav-btn" onclick="show('habits')">🔥 Habits</button>
+    <button class="nav-btn" onclick="show('wins')">✨ Wins</button>
+    <button class="nav-btn" onclick="show('goals')">🎯 Goals</button>
+    <button class="nav-btn" onclick="show('health')">❤️ Health</button>
+    <button class="nav-btn" onclick="show('finance')">💰 Finance</button>
+    <button class="nav-btn" onclick="show('analytics')">📊 Progress</button>
+    <button class="nav-btn" onclick="show('vision')">🖼 Vision</button>
+    <button class="nav-btn" onclick="show('travel')">✈️ Travel</button>
+    <button class="nav-btn" onclick="show('bucket')">🪣 Bucket List</button>
+    <button class="nav-btn" onclick="show('reminders')">🔔 Reminders</button>
+  </nav>
+</div>
+
+<div class="main">
+
+<!-- ===== MORNING ===== -->
+<div id="sec-morning" class="section visible">
+  <div class="section-hero">
+    <h1>Good morning ✦</h1>
+    <p id="morning-greeting">How are you starting today?</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">☀️</span>
+      <span class="card-title">Morning Routine</span>
+      <button class="edit-btn" onclick="toggleEditRoutine('morning')">edit tasks</button>
+    </div>
+    <div id="morning-routine-list"></div>
+    <div id="morning-routine-edit" style="display:none">
+      <div class="inline-add">
+        <input type="text" id="new-morning-task" placeholder="Add routine task..." onkeydown="if(event.key==='Enter')addRoutineTask('morning')">
+        <button onclick="addRoutineTask('morning')">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">💫</span>
+      <span class="card-title">Affirmation / Journal</span>
+    </div>
+    <div class="affirmation-display" id="affirmation-display">I am capable, grounded, and growing every day.</div>
+    <label>Your affirmation or intention today</label>
+    <textarea id="morning-affirmation" placeholder="Write your affirmation, intention, or anything on your mind..."></textarea>
+    <label>Journal — what's on your heart?</label>
+    <textarea id="morning-journal" placeholder="Stream of consciousness, gratitude, worries, hopes..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🎯</span>
+      <span class="card-title">3 Priorities Today</span>
+    </div>
+    <div class="priority-row"><div class="priority-num">1</div><input type="text" id="p1" placeholder="Most important thing today..."></div>
+    <div class="priority-row"><div class="priority-num">2</div><input type="text" id="p2" placeholder="Second priority..."></div>
+    <div class="priority-row"><div class="priority-num">3</div><input type="text" id="p3" placeholder="Third priority..."></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🌿</span>
+      <span class="card-title">Energy & Mood</span>
+    </div>
+    <label>How's your mood?</label>
+    <div class="mood-grid">
+      <div class="mood-opt" onclick="selMood(this,'😔')"><span>😔</span><span>Low</span></div>
+      <div class="mood-opt" onclick="selMood(this,'😐')"><span>😐</span><span>Meh</span></div>
+      <div class="mood-opt" onclick="selMood(this,'🙂')"><span>🙂</span><span>Ok</span></div>
+      <div class="mood-opt" onclick="selMood(this,'😊')"><span>😊</span><span>Good</span></div>
+      <div class="mood-opt" onclick="selMood(this,'🌟')"><span>🌟</span><span>Great</span></div>
+    </div>
+    <label>Energy level</label>
+    <div class="energy-grid">
+      <div class="energy-opt" onclick="selEnergy(this,'Drained')">Drained</div>
+      <div class="energy-opt" onclick="selEnergy(this,'Low')">Low</div>
+      <div class="energy-opt" onclick="selEnergy(this,'Okay')">Okay</div>
+      <div class="energy-opt" onclick="selEnergy(this,'Good')">Good</div>
+      <div class="energy-opt" onclick="selEnergy(this,'Charged')">Charged</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="saveMorning()">Save Morning Check-in ✓</button>
+</div>
+
+<!-- ===== EVENING ===== -->
+<div id="sec-evening" class="section">
+  <div class="section-hero">
+    <h1>Evening wind-down ✦</h1>
+    <p>Reflect, release, rest.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🌙</span>
+      <span class="card-title">Evening Routine</span>
+      <button class="edit-btn" onclick="toggleEditRoutine('evening')">edit tasks</button>
+    </div>
+    <div id="evening-routine-list"></div>
+    <div id="evening-routine-edit" style="display:none">
+      <div class="inline-add">
+        <input type="text" id="new-evening-task" placeholder="Add routine task..." onkeydown="if(event.key==='Enter')addRoutineTask('evening')">
+        <button onclick="addRoutineTask('evening')">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">💭</span>
+      <span class="card-title">Reflect on Today</span>
+    </div>
+    <label>How did the day go?</label>
+    <textarea id="evening-reflect" placeholder="What happened today? How did it feel?"></textarea>
+    <label>Today's wins (big or small)</label>
+    <textarea id="evening-wins" placeholder="What went well? What are you proud of?"></textarea>
+    <label>What slipped?</label>
+    <textarea id="evening-slipped" placeholder="What didn't happen? No judgment, just awareness..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">⭐</span>
+      <span class="card-title">Rate Your Day</span>
+    </div>
+    <div class="rating-row" id="day-rating">
+      <button class="star-btn" onclick="setRating(1)">1</button>
+      <button class="star-btn" onclick="setRating(2)">2</button>
+      <button class="star-btn" onclick="setRating(3)">3</button>
+      <button class="star-btn" onclick="setRating(4)">4</button>
+      <button class="star-btn" onclick="setRating(5)">5</button>
+    </div>
+    <p style="font-size:11px;color:var(--ink-l);margin-top:8px">1 = rough day &nbsp;·&nbsp; 5 = incredible day</p>
+  </div>
+
+  <button class="btn-primary" onclick="saveEvening()">Save Evening Check-in ✓</button>
+
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-header">
+      <span class="card-icon">📖</span>
+      <span class="card-title">Past Reflections</span>
+    </div>
+    <div id="reflections-log"></div>
+  </div>
+</div>
+
+<!-- ===== TASKS ===== -->
+<div id="sec-tasks" class="section">
+  <div class="section-hero">
+    <h1>Master Tasks ✦</h1>
+    <p>Everything in one place, organized by life area.</p>
+  </div>
+
+  <div class="add-task-row">
+    <input type="text" id="new-task-text" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addTask()">
+    <select id="new-task-area">
+      <option value="Work">Work</option>
+      <option value="Health">Health</option>
+      <option value="Finance">Finance</option>
+      <option value="Home">Home</option>
+      <option value="Passion">Passion</option>
+      <option value="Relationships">Relationships</option>
+      <option value="Personal">Personal</option>
+    </select>
+    <button class="btn-sm" onclick="addTask()" style="white-space:nowrap">+ Add</button>
+  </div>
+
+  <div class="task-filters" id="task-filters">
+    <span class="tag-pill active" onclick="filterTasks('All',this)">All</span>
+    <span class="tag-pill" onclick="filterTasks('Work',this)">Work</span>
+    <span class="tag-pill" onclick="filterTasks('Health',this)">Health</span>
+    <span class="tag-pill" onclick="filterTasks('Finance',this)">Finance</span>
+    <span class="tag-pill" onclick="filterTasks('Home',this)">Home</span>
+    <span class="tag-pill" onclick="filterTasks('Passion',this)">Passion</span>
+    <span class="tag-pill" onclick="filterTasks('Relationships',this)">Relationships</span>
+    <span class="tag-pill" onclick="filterTasks('Personal',this)">Personal</span>
+  </div>
+
+  <div id="task-list"></div>
+</div>
+
+<!-- ===== HABITS ===== -->
+<div id="sec-habits" class="section">
+  <div class="section-hero">
+    <h1>Habit Tracker ✦</h1>
+    <p>Small consistencies, big transformations.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">➕</span>
+      <span class="card-title">Add a Habit</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <input type="text" id="new-habit" placeholder="e.g. Morning walk, Read 20 mins..." style="flex:1">
+      <button class="btn-sm" onclick="addHabit()">Add</button>
+    </div>
+  </div>
+
+  <div id="habits-list"></div>
+</div>
+
+<!-- ===== WINS ===== -->
+<div id="sec-wins" class="section">
+  <div class="section-hero">
+    <h1>Wins Wall ✦</h1>
+    <p>Every win counts. Every one.</p>
+  </div>
+
+  <div class="card">
+    <label>What's the win?</label>
+    <textarea id="new-win-text" placeholder="Something good that happened, something you did, something you're proud of..." style="min-height:60px"></textarea>
+    <label>Life area</label>
+    <select id="new-win-area">
+      <option value="Work">Work</option>
+      <option value="Health">Health</option>
+      <option value="Finance">Finance</option>
+      <option value="Home">Home</option>
+      <option value="Passion">Passion</option>
+      <option value="Relationships">Relationships</option>
+      <option value="Personal">Personal</option>
+    </select>
+    <button class="btn-primary" onclick="addWin()">Log this Win ✓</button>
+  </div>
+
+  <div id="wins-list"></div>
+</div>
+
+<!-- ===== GOALS ===== -->
+<div id="sec-goals" class="section">
+  <div class="section-hero"><h1>Goals ✦</h1><p>Goals → Projects → Tasks. Progress compounds.</p></div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">➕</span><span class="card-title">New Goal</span></div>
+    <label>Goal name</label>
+    <input type="text" id="new-goal-name" placeholder="e.g. Build consistent fitness routine">
+    <label>Life area</label>
+    <select id="new-goal-area">
+      <option value="Work">Work</option><option value="Health">Health</option>
+      <option value="Finance">Finance</option><option value="Home">Home</option>
+      <option value="Passion">Passion</option><option value="Relationships">Relationships</option>
+      <option value="Personal">Personal</option>
+    </select>
+    <label>Timeline</label>
+    <input type="text" id="new-goal-timeline" placeholder="e.g. 3 months, End of 2025">
+    <button class="btn-primary" onclick="addGoal()">Add Goal</button>
+  </div>
+  <div id="goals-list"></div>
+</div>
+
+<!-- ===== HEALTH ===== -->
+<div id="sec-health" class="section">
+  <div class="section-hero"><h1>Health ✦</h1><p>Body and mind, tracked with care.</p></div>
+  <div id="health-alerts"></div>
+  <div class="metric-grid" id="health-metrics"></div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">⚖️</span><span class="card-title">Weight</span></div>
+    <div class="log-row"><input type="number" id="weight-val" placeholder="kg" step="0.1"><button class="btn-sm" onclick="logHealth('weight',document.getElementById('weight-val').value,'kg')">Log</button></div>
+    <div id="weight-log" class="health-log-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">💧</span><span class="card-title">Water Intake</span></div>
+    <div class="log-row"><input type="number" id="water-val" placeholder="glasses today"><button class="btn-sm" onclick="logHealth('water',document.getElementById('water-val').value,'glasses')">Log</button></div>
+    <div id="water-log" class="health-log-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">😴</span><span class="card-title">Sleep</span></div>
+    <div class="log-row"><input type="number" id="sleep-val" placeholder="hours slept" step="0.5"><button class="btn-sm" onclick="logHealth('sleep',document.getElementById('sleep-val').value,'hrs')">Log</button></div>
+    <div id="sleep-log" class="health-log-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">🏃</span><span class="card-title">Workout</span></div>
+    <div class="log-row"><input type="text" id="workout-val" placeholder="e.g. 30 min walk, Yoga, Gym"><button class="btn-sm" onclick="logHealth('workout',document.getElementById('workout-val').value,'')">Log</button></div>
+    <div id="workout-log" class="health-log-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">🧠</span><span class="card-title">Mental Wellness</span></div>
+    <p style="font-size:12px;color:var(--ink-l);margin-bottom:1rem">Mood trend from your daily check-ins</p>
+    <div class="mood-trend" id="mood-trend"></div>
+    <label style="margin-top:1rem">Mental health note</label>
+    <textarea id="mental-note" placeholder="How are you feeling mentally?" style="min-height:60px"></textarea>
+    <button class="btn-primary" onclick="saveMentalNote()">Save Note</button>
+    <div id="mental-log" class="health-log-list" style="margin-top:1rem"></div>
+  </div>
+</div>
+
+<!-- ===== FINANCE ===== -->
+<div id="sec-finance" class="section">
+  <div class="section-hero"><h1>Finances ✦</h1><p>Know where every rupee goes.</p></div>
+  <div id="finance-alerts"></div>
+  <div class="finance-tabs">
+    <button class="fin-tab active" onclick="finTab('overview',this)">Overview</button>
+    <button class="fin-tab" onclick="finTab('expenses',this)">Expenses</button>
+    <button class="fin-tab" onclick="finTab('budget',this)">Budget</button>
+    <button class="fin-tab" onclick="finTab('savings',this)">Savings</button>
+  </div>
+  <div class="fin-panel active" id="fin-overview">
+    <div class="metric-grid" id="fin-metrics"></div>
+    <div class="card">
+      <div class="card-header"><span class="card-icon">📊</span><span class="card-title">This Month by Category</span></div>
+      <div id="fin-category-breakdown"></div>
+    </div>
+  </div>
+  <div class="fin-panel" id="fin-expenses">
+    <div class="card">
+      <div class="card-header"><span class="card-icon">➕</span><span class="card-title">Add Expense</span></div>
+      <label>Description</label><input type="text" id="exp-desc" placeholder="e.g. Groceries, Dinner out">
+      <label>Amount (₹)</label><input type="number" id="exp-amt" placeholder="0">
+      <label>Category</label>
+      <select id="exp-cat">
+        <option value="Food">Food & Dining</option><option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option><option value="Health">Health</option>
+        <option value="Entertainment">Entertainment</option><option value="Bills">Bills & Utilities</option>
+        <option value="Rent">Rent</option><option value="Savings">Savings Transfer</option>
+        <option value="Other">Other</option>
+      </select>
+      <button class="btn-primary" onclick="addExpense()">Add Expense</button>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-icon">📄</span><span class="card-title">Recent Expenses</span></div>
+      <div id="expense-list"></div>
+    </div>
+  </div>
+  <div class="fin-panel" id="fin-budget">
+    <div class="card">
+      <div class="card-header"><span class="card-icon">📋</span><span class="card-title">Monthly Budget</span></div>
+      <label>Total monthly income (₹)</label>
+      <input type="number" id="budget-income" placeholder="e.g. 100000" onchange="saveBudget()">
+      <div style="margin-top:1rem" id="budget-categories"></div>
+    </div>
+  </div>
+  <div class="fin-panel" id="fin-savings">
+    <div class="card">
+      <div class="card-header"><span class="card-icon">🎯</span><span class="card-title">New Savings Goal</span></div>
+      <label>Goal name</label><input type="text" id="sav-name" placeholder="e.g. Bali trip, Emergency fund">
+      <label>Target amount (₹)</label><input type="number" id="sav-target" placeholder="0">
+      <label>Already saved (₹)</label><input type="number" id="sav-current" placeholder="0">
+      <button class="btn-primary" onclick="addSavingsGoal()">Add Goal</button>
+    </div>
+    <div id="savings-list"></div>
+  </div>
+</div>
+
+<!-- ===== ANALYTICS ===== -->
+<div id="sec-analytics" class="section">
+  <div class="section-hero"><h1>Progress ✦</h1><p>See how far you've come.</p></div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-icon">✦</span><span class="card-title">Life at a Glance</span></div>
+    <div class="analytics-grid" id="glance-stats"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-icon">💡</span><span class="card-title">Insights</span></div>
+    <div id="insights-list"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-icon">📅</span><span class="card-title">Activity Calendar</span><span class="card-sub" id="cal-month-label"></span></div>
+    <div class="week-labels">
+      <div class="cal-label">S</div><div class="cal-label">M</div><div class="cal-label">T</div>
+      <div class="cal-label">W</div><div class="cal-label">T</div><div class="cal-label">F</div><div class="cal-label">S</div>
+    </div>
+    <div class="cal-grid" id="activity-cal"></div>
+    <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap" id="cal-legend"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-icon">🔥</span><span class="card-title">Habit Heatmap</span><span class="card-sub">Last 4 weeks</span></div>
+    <div id="habit-heatmap"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-icon">🌿</span><span class="card-title">Mood Trend</span><span class="card-sub">Last 14 days</span></div>
+    <div id="mood-chart" style="display:flex;gap:3px;align-items:flex-end;height:80px;margin-top:8px"></div>
+    <div id="mood-chart-labels" style="display:flex;gap:3px;margin-top:4px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-icon">🎯</span><span class="card-title">Goals Progress</span></div>
+    <div id="goals-progress"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-icon">💰</span><span class="card-title">Spending Trend</span><span class="card-sub">This month by week</span></div>
+    <div id="spend-chart"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-icon">❤️</span><span class="card-title">Health Trends</span></div>
+    <div id="health-trend-chart"></div>
+  </div>
+</div>
+
+<!-- ===== VISION BOARD ===== -->
+<div id="sec-vision" class="section">
+  <div class="section-hero"><h1>Vision Board ✦</h1><p>Pictures of the life you're building.</p></div>
+  <div class="card">
+    <div class="vision-upload" onclick="document.getElementById('vision-file-input').click()">
+      <div class="vision-upload-icon">🖼</div>
+      <div class="vision-upload-text">Upload an image</div>
+      <div class="vision-upload-sub">Tap to choose from your photos</div>
+    </div>
+    <input type="file" id="vision-file-input" accept="image/*" style="display:none" onchange="handleVisionUpload(event)">
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <input type="text" id="vision-caption" placeholder="Add a caption or intention..." style="flex:1">
+    </div>
+  </div>
+  <div id="vision-grid" class="vision-grid"></div>
+</div>
+
+<!-- ===== TRAVEL ===== -->
+<div id="sec-travel" class="section">
+  <div class="section-hero"><h1>Travel List ✦</h1><p>Every place you want to go.</p></div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">➕</span><span class="card-title">Add Destination</span></div>
+    <label>Destination</label>
+    <input type="text" id="travel-name" placeholder="e.g. Kyoto, Japan">
+    <label>Notes</label>
+    <input type="text" id="travel-notes" placeholder="Things to do, see, eat...">
+    <label>Target dates (optional)</label>
+    <input type="text" id="travel-dates" placeholder="e.g. March 2026, Monsoon trip">
+    <label>Status</label>
+    <select id="travel-status">
+      <option value="wishlist">Wishlist — someday</option>
+      <option value="planned">Planned — it's happening</option>
+      <option value="done">Done — been there!</option>
+    </select>
+    <button class="btn-primary" onclick="addTravel()">Add Destination</button>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap" id="travel-filters">
+    <span class="tag-pill active" onclick="filterTravel('all',this)">All</span>
+    <span class="tag-pill" onclick="filterTravel('wishlist',this)">Wishlist</span>
+    <span class="tag-pill" onclick="filterTravel('planned',this)">Planned</span>
+    <span class="tag-pill" onclick="filterTravel('done',this)">Done</span>
+  </div>
+  <div id="travel-list"></div>
+</div>
+
+<!-- ===== BUCKET LIST ===== -->
+<div id="sec-bucket" class="section">
+  <div class="section-hero"><h1>Bucket List ✦</h1><p>Things to do before forever runs out.</p></div>
+  <div class="card">
+    <label>The thing</label>
+    <textarea id="bucket-text" placeholder="e.g. See the Northern Lights, Learn to surf, Write a book..." style="min-height:60px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <select id="bucket-cat" style="flex:1">
+        <option value="Adventure">Adventure</option>
+        <option value="Travel">Travel</option>
+        <option value="Creative">Creative</option>
+        <option value="Learning">Learning</option>
+        <option value="Relationships">Relationships</option>
+        <option value="Career">Career</option>
+        <option value="Health">Health</option>
+        <option value="Experiences">Experiences</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="text" id="bucket-year" placeholder="By year?" style="width:100px">
+    </div>
+    <button class="btn-primary" onclick="addBucket()">Add to Bucket List</button>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap">
+    <span class="tag-pill active" id="bucket-filter-all" onclick="filterBucket('all',this)">All</span>
+    <span class="tag-pill" onclick="filterBucket('pending',this)">Pending</span>
+    <span class="tag-pill" onclick="filterBucket('done',this)">Done ✓</span>
+  </div>
+  <div id="bucket-list"></div>
+</div>
+
+<!-- ===== REMINDERS ===== -->
+<div id="sec-reminders" class="section">
+  <div class="section-hero"><h1>Reminders ✦</h1><p>Gentle nudges so nothing slips.</p></div>
+  <div id="notif-status-banner"></div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">⚙️</span><span class="card-title">Default Reminders</span></div>
+    <p style="font-size:12px;color:var(--ink-l);margin-bottom:1rem">Toggle on to receive browser notifications. Make sure to allow notifications when prompted.</p>
+    <div id="default-reminders-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-icon">➕</span><span class="card-title">Custom Reminder</span></div>
+    <label>Label</label>
+    <input type="text" id="rem-label" placeholder="e.g. Take vitamins, Call mum">
+    <label>Time</label>
+    <input type="time" id="rem-time" style="width:100%">
+    <label>Days</label>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap" id="rem-days-picker">
+      <span class="tag-pill" onclick="toggleRemDay(this,'Mon')">Mon</span>
+      <span class="tag-pill" onclick="toggleRemDay(this,'Tue')">Tue</span>
+      <span class="tag-pill" onclick="toggleRemDay(this,'Wed')">Wed</span>
+      <span class="tag-pill" onclick="toggleRemDay(this,'Thu')">Thu</span>
+      <span class="tag-pill" onclick="toggleRemDay(this,'Fri')">Fri</span>
+      <span class="tag-pill" onclick="toggleRemDay(this,'Sat')">Sat</span>
+      <span class="tag-pill" onclick="toggleRemDay(this,'Sun')">Sun</span>
+    </div>
+    <button class="btn-primary" onclick="addCustomReminder()">Add Reminder</button>
+  </div>
+  <div id="custom-reminders-list"></div>
+</div>
+
+</div><!-- /main -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== STATE ====================
+const S = {
+  get(k){try{return JSON.parse(localStorage.getItem('los_'+k))||null}catch{return null}},
+  set(k,v){localStorage.setItem('los_'+k,JSON.stringify(v))},
+};
+
+// defaults
+const DEFAULT_MORNING = ['Wake up & hydrate','Morning movement / stretch','Cold shower','Review priorities'];
+const DEFAULT_EVENING = ['Put phone away by 10pm','Tomorrow\'s outfit ready','Skincare routine','Gratitude note'];
+
+let state = {
+  morningRoutine: S.get('morningRoutine') || DEFAULT_MORNING.map((t,i)=>({id:i+1,text:t,done:false})),
+  eveningRoutine: S.get('eveningRoutine') || DEFAULT_EVENING.map((t,i)=>({id:i+1,text:t,done:false})),
+  morningLog: S.get('morningLog') || [],
+  eveningLog: S.get('eveningLog') || [],
+  tasks: S.get('tasks') || [],
+  habits: S.get('habits') || [],
+  wins: S.get('wins') || [],
+  mood: null,
+  energy: null,
+  dayRating: null,
+  taskFilter: 'All',
+};
+
+// ==================== DATE ====================
+function initDate(){
+  const d = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('dayName').textContent = days[d.getDay()].toUpperCase();
+  document.getElementById('dateStr').textContent = `${d.getDate()} ${months[d.getMonth()]}`;
+  const hr = d.getHours();
+  const greet = hr < 12 ? 'Start your day with intention.' : hr < 17 ? 'Afternoon — how\'s it going?' : 'Wrapping up the day?';
+  const el = document.getElementById('morning-greeting');
+  if(el) el.textContent = greet;
+}
+
+// ==================== NAV ====================
+function show(sec){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+sec).classList.add('visible');
+  event.target.classList.add('active');
+  if(sec==='habits') renderHabits();
+  if(sec==='tasks') renderTasks();
+  if(sec==='wins') renderWins();
+  if(sec==='evening') renderReflections();
+  if(sec==='morning') renderMorningRoutine();
+  if(sec==='goals') renderGoals();
+  if(sec==='health') renderHealth();
+  if(sec==='finance') renderFinance();
+  if(sec==='analytics') renderAnalytics();
+  if(sec==='vision') renderVision();
+  if(sec==='travel') renderTravel();
+  if(sec==='bucket') renderBucket();
+  if(sec==='reminders') renderReminders();
+}
+
+// ==================== ROUTINE ====================
+function renderMorningRoutine(){
+  renderRoutine('morning');
+}
+
+function renderRoutine(type){
+  const list = document.getElementById(type+'-routine-list');
+  const items = state[type+'Routine'];
+  if(!items.length){list.innerHTML='<div class="empty"><span>☀️</span>No tasks yet — add some below</div>';return}
+  list.innerHTML = items.map(item=>`
+    <div class="check-item">
+      <div class="check-box ${item.done?'done':''}" onclick="toggleRoutine('${type}',${item.id})"></div>
+      <span class="check-label ${item.done?'done':''}">${item.text}</span>
+      <button class="btn-icon check-del" onclick="delRoutine('${type}',${item.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function toggleRoutine(type,id){
+  const items = state[type+'Routine'];
+  const item = items.find(i=>i.id===id);
+  if(item) item.done = !item.done;
+  S.set(type+'Routine', items);
+  renderRoutine(type);
+}
+
+function delRoutine(type,id){
+  state[type+'Routine'] = state[type+'Routine'].filter(i=>i.id!==id);
+  S.set(type+'Routine', state[type+'Routine']);
+  renderRoutine(type);
+}
+
+function toggleEditRoutine(type){
+  const el = document.getElementById(type+'-routine-edit');
+  el.style.display = el.style.display==='none' ? 'block' : 'none';
+}
+
+function addRoutineTask(type){
+  const inp = document.getElementById('new-'+type+'-task');
+  const text = inp.value.trim();
+  if(!text) return;
+  const items = state[type+'Routine'];
+  items.push({id:Date.now(),text,done:false});
+  state[type+'Routine'] = items;
+  S.set(type+'Routine',items);
+  inp.value='';
+  renderRoutine(type);
+}
+
+// ==================== MOOD / ENERGY ====================
+function selMood(el,val){
+  document.querySelectorAll('.mood-opt').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  state.mood = val;
+}
+
+function selEnergy(el,val){
+  document.querySelectorAll('.energy-opt').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  state.energy = val;
+}
+
+function setRating(n){
+  state.dayRating = n;
+  document.querySelectorAll('.star-btn').forEach((b,i)=>{
+    b.classList.toggle('sel', i<n);
+  });
+}
+
+// ==================== SAVE MORNING ====================
+function saveMorning(){
+  const aff = document.getElementById('morning-affirmation').value.trim();
+  const journal = document.getElementById('morning-journal').value.trim();
+  const p1 = document.getElementById('p1').value.trim();
+  const p2 = document.getElementById('p2').value.trim();
+  const p3 = document.getElementById('p3').value.trim();
+
+  if(aff){
+    document.getElementById('affirmation-display').textContent = aff;
+  }
+
+  const entry = {
+    date: new Date().toISOString(),
+    affirmation: aff,
+    journal,
+    priorities: [p1,p2,p3].filter(Boolean),
+    mood: state.mood,
+    energy: state.energy,
+  };
+
+  const log = S.get('morningLog') || [];
+  log.unshift(entry);
+  S.set('morningLog', log.slice(0,90));
+
+  // reset routine checks for today
+  const today = new Date().toDateString();
+  S.set('morningRoutineDate', today);
+
+  toast('Morning check-in saved ✓');
+}
+
+// ==================== SAVE EVENING ====================
+function saveEvening(){
+  const reflect = document.getElementById('evening-reflect').value.trim();
+  const wins = document.getElementById('evening-wins').value.trim();
+  const slipped = document.getElementById('evening-slipped').value.trim();
+
+  // auto-add wins to wins wall
+  if(wins){
+    const winItems = S.get('wins') || [];
+    winItems.unshift({id:Date.now(),text:wins,area:'Personal',date:new Date().toISOString()});
+    state.wins = winItems;
+    S.set('wins',winItems);
+  }
+
+  const entry = {
+    date: new Date().toISOString(),
+    reflect,
+    wins,
+    slipped,
+    rating: state.dayRating,
+  };
+
+  const log = S.get('eveningLog') || [];
+  log.unshift(entry);
+  S.set('eveningLog', log.slice(0,90));
+
+  renderReflections();
+  toast('Evening check-in saved ✓');
+}
+
+function renderReflections(){
+  const log = S.get('eveningLog') || [];
+  const el = document.getElementById('reflections-log');
+  if(!log.length){el.innerHTML='<div class="empty"><span>🌙</span>Your reflections will appear here</div>';return}
+  el.innerHTML = log.slice(0,10).map(e=>`
+    <div class="log-entry">
+      <div class="log-date">${fmtDate(e.date)} ${e.rating?'· '+e.rating+'/5':''}</div>
+      ${e.reflect?`<div class="log-text">${e.reflect}</div>`:''}
+      ${e.wins?`<div class="log-text" style="color:var(--sage);margin-top:4px">✓ ${e.wins}</div>`:''}
+      ${e.slipped?`<div class="log-text" style="color:var(--ink-l);margin-top:4px">↻ ${e.slipped}</div>`:''}
+    </div>
+  `).join('');
+}
+
+// ==================== TASKS ====================
+function addTask(){
+  const text = document.getElementById('new-task-text').value.trim();
+  const area = document.getElementById('new-task-area').value;
+  if(!text) return;
+  state.tasks.unshift({id:Date.now(),text,area,done:false});
+  S.set('tasks',state.tasks);
+  document.getElementById('new-task-text').value='';
+  renderTasks();
+}
+
+function toggleTask(id){
+  const t = state.tasks.find(t=>t.id===id);
+  if(t) t.done = !t.done;
+  S.set('tasks',state.tasks);
+  renderTasks();
+}
+
+function delTask(id){
+  state.tasks = state.tasks.filter(t=>t.id!==id);
+  S.set('tasks',state.tasks);
+  renderTasks();
+}
+
+function filterTasks(area, el){
+  state.taskFilter = area;
+  document.querySelectorAll('#task-filters .tag-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderTasks();
+}
+
+function getGoalTasks(){
+  const goals = S.get('goals')||[];
+  const gtasks = [];
+  goals.forEach(g=>{
+    g.projects.forEach(p=>{
+      p.tasks.forEach(t=>{
+        gtasks.push({
+          id:'g_'+g.id+'_'+p.id+'_'+t.id,
+          text: t.text,
+          area: g.area,
+          done: t.done,
+          isGoal: true,
+          goalName: g.name,
+          projName: p.name,
+          goalId: g.id, projId: p.id, taskId: t.id
+        });
+      });
+    });
+  });
+  return gtasks;
+}
+
+function toggleGoalTaskFromMaster(goalId,projId,taskId){
+  const goals = S.get('goals')||[];
+  const g=goals.find(g=>g.id===goalId);
+  if(g){const p=g.projects.find(p=>p.id===projId);if(p){const t=p.tasks.find(t=>t.id===taskId);if(t)t.done=!t.done;}}
+  S.set('goals',goals);
+  renderTasks();
+}
+
+function renderTasks(){
+  const el = document.getElementById('task-list');
+  const masterTasks = state.tasks.map(t=>({...t,isGoal:false}));
+  const goalTasks = getGoalTasks();
+  let all = [...masterTasks, ...goalTasks];
+  if(state.taskFilter !== 'All') all = all.filter(t=>t.area===state.taskFilter);
+  const active = all.filter(t=>!t.done);
+  const done = all.filter(t=>t.done);
+  const sorted = [...active,...done];
+  if(!sorted.length){el.innerHTML='<div class="empty"><span>✅</span>No tasks yet — add one above</div>';return}
+  el.innerHTML = sorted.map(t=>{
+    const checkFn = t.isGoal
+      ? `toggleGoalTaskFromMaster(${t.goalId},${t.projId},${t.taskId})`
+      : `toggleTask(${t.id})`;
+    const delBtn = t.isGoal ? '' : `<button class="btn-icon" onclick="delTask(${t.id})">✕</button>`;
+    const goalBadge = t.isGoal ? `<span class="task-area-tag" style="background:#ede8f5;color:#6a3a8a;margin-right:2px">Goal</span>` : '';
+    const subtext = t.isGoal ? `<span style="font-size:10px;color:var(--ink-l);display:block;margin-top:2px">${t.goalName} → ${t.projName}</span>` : '';
+    return `<div class="task-item ${t.done?'done-task':''}">
+      <div class="check-box ${t.done?'done':''}" onclick="${checkFn}"></div>
+      <span class="task-text">${t.text}${subtext}</span>
+      ${goalBadge}
+      <span class="task-area-tag ${t.area}">${t.area}</span>
+      ${delBtn}
+    </div>`;
+  }).join('');
+}
+
+// ==================== HABITS ====================
+function addHabit(){
+  const text = document.getElementById('new-habit').value.trim();
+  if(!text) return;
+  state.habits.push({id:Date.now(),name:text,log:[],streak:0});
+  S.set('habits',state.habits);
+  document.getElementById('new-habit').value='';
+  renderHabits();
+}
+
+function toggleHabitDay(habitId, dateStr){
+  const habit = state.habits.find(h=>h.id===habitId);
+  if(!habit) return;
+  const idx = habit.log.indexOf(dateStr);
+  if(idx>-1) habit.log.splice(idx,1);
+  else habit.log.push(dateStr);
+  // calc streak
+  habit.streak = calcStreak(habit.log);
+  S.set('habits',state.habits);
+  renderHabits();
+}
+
+function calcStreak(log){
+  if(!log.length) return 0;
+  const today = new Date();
+  let streak = 0;
+  for(let i=0;i<365;i++){
+    const d = new Date(today);
+    d.setDate(d.getDate()-i);
+    const ds = d.toDateString();
+    if(log.includes(ds)) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function delHabit(id){
+  state.habits = state.habits.filter(h=>h.id!==id);
+  S.set('habits',state.habits);
+  renderHabits();
+}
+
+function renderHabits(){
+  const el = document.getElementById('habits-list');
+  if(!state.habits.length){el.innerHTML='<div class="empty"><span>🔥</span>Add your first habit above</div>';return}
+  const today = new Date();
+  const days = [];
+  for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);days.push(d)}
+  const dayLabels=['S','M','T','W','T','F','S'];
+
+  el.innerHTML = state.habits.map(h=>`
+    <div class="habit-item">
+      <div class="habit-header">
+        <span class="habit-name">${h.name}</span>
+        ${h.streak>0?`<span class="streak-badge">🔥 ${h.streak} day${h.streak!==1?'s':''}</span>`:''}
+        <button class="btn-icon" onclick="delHabit(${h.id})">✕</button>
+      </div>
+      <div class="habit-week">
+        ${days.map((d,i)=>{
+          const ds = d.toDateString();
+          const done = h.log.includes(ds);
+          const isToday = i===6;
+          return `<div class="habit-day ${done?'done':''} ${isToday?'today':''}" onclick="toggleHabitDay(${h.id},'${ds}')">
+            <span>${dayLabels[d.getDay()]}</span>
+            <span>${d.getDate()}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== WINS ====================
+function addWin(){
+  const text = document.getElementById('new-win-text').value.trim();
+  const area = document.getElementById('new-win-area').value;
+  if(!text) return;
+  state.wins.unshift({id:Date.now(),text,area,date:new Date().toISOString()});
+  S.set('wins',state.wins);
+  document.getElementById('new-win-text').value='';
+  renderWins();
+  toast('Win logged ✓');
+}
+
+function delWin(id){
+  state.wins = state.wins.filter(w=>w.id!==id);
+  S.set('wins',state.wins);
+  renderWins();
+}
+
+function renderWins(){
+  const el = document.getElementById('wins-list');
+  if(!state.wins.length){el.innerHTML='<div class="empty"><span>✨</span>Your wins will shine here</div>';return}
+  el.innerHTML = state.wins.map(w=>`
+    <div class="win-item">
+      <div class="win-text">${w.text}</div>
+      <div class="win-meta">
+        <span class="win-date">${fmtDate(w.date)}</span>
+        <span class="win-tag">${w.area}</span>
+        <button class="btn-icon" style="margin-left:auto" onclick="delWin(${w.id})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== UTILS ====================
+function fmtDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ==================== GOALS ====================
+function addGoal(){
+  const name = document.getElementById('new-goal-name').value.trim();
+  const area = document.getElementById('new-goal-area').value;
+  const timeline = document.getElementById('new-goal-timeline').value.trim();
+  if(!name) return;
+  const goals = S.get('goals') || [];
+  goals.unshift({id:Date.now(),name,area,timeline,projects:[],open:false});
+  S.set('goals',goals);
+  document.getElementById('new-goal-name').value='';
+  document.getElementById('new-goal-timeline').value='';
+  renderGoals();
+  toast('Goal added ✓');
+}
+
+function addProject(goalId){
+  const inp = document.getElementById('proj-inp-'+goalId);
+  const name = inp.value.trim();
+  if(!name) return;
+  const goals = S.get('goals') || [];
+  const g = goals.find(g=>g.id===goalId);
+  if(g){g.projects.push({id:Date.now(),name,tasks:[],open:false});}
+  S.set('goals',goals);
+  inp.value='';
+  renderGoals();
+}
+
+function addGoalTask(goalId,projId){
+  const inp = document.getElementById('gtask-inp-'+projId);
+  const text = inp.value.trim();
+  if(!text) return;
+  const goals = S.get('goals') || [];
+  const g = goals.find(g=>g.id===goalId);
+  if(g){const p=g.projects.find(p=>p.id===projId);if(p)p.tasks.push({id:Date.now(),text,done:false});}
+  S.set('goals',goals);
+  inp.value='';
+  renderGoals();
+}
+
+function toggleGoalTask(goalId,projId,taskId){
+  const goals = S.get('goals') || [];
+  const g=goals.find(g=>g.id===goalId);
+  if(g){const p=g.projects.find(p=>p.id===projId);if(p){const t=p.tasks.find(t=>t.id===taskId);if(t)t.done=!t.done;}}
+  S.set('goals',goals);
+  renderGoals();
+}
+
+function toggleGoal(id){
+  const goals = S.get('goals') || [];
+  const g = goals.find(g=>g.id===id);
+  if(g) g.open = !g.open;
+  S.set('goals',goals);
+  renderGoals();
+}
+
+function toggleProject(goalId,projId){
+  const goals = S.get('goals') || [];
+  const g=goals.find(g=>g.id===goalId);
+  if(g){const p=g.projects.find(p=>p.id===projId);if(p)p.open=!p.open;}
+  S.set('goals',goals);
+  renderGoals();
+}
+
+function delGoal(id){
+  const goals = (S.get('goals')||[]).filter(g=>g.id!==id);
+  S.set('goals',goals);
+  renderGoals();
+}
+
+function calcGoalPct(goal){
+  let total=0,done=0;
+  goal.projects.forEach(p=>{p.tasks.forEach(t=>{total++;if(t.done)done++;});});
+  return total===0?0:Math.round((done/total)*100);
+}
+
+function calcProjPct(proj){
+  if(!proj.tasks.length) return 0;
+  return Math.round((proj.tasks.filter(t=>t.done).length/proj.tasks.length)*100);
+}
+
+const areaColors={Work:'#4a7c6f',Health:'#3a6a8a',Finance:'#7a6040',Home:'#8a5a3a',Passion:'#6a3a8a',Relationships:'#8a3a5a',Personal:'#3a7a3a'};
+
+function renderGoals(){
+  const goals = S.get('goals') || [];
+  const el = document.getElementById('goals-list');
+  if(!goals.length){el.innerHTML='<div class="empty"><span>🎯</span>Add your first goal above</div>';return;}
+  el.innerHTML = goals.map(g=>{
+    const pct = calcGoalPct(g);
+    return `<div class="goal-card ${g.open?'open':''}">
+      <div class="goal-header" onclick="toggleGoal(${g.id})">
+        <div class="goal-area-dot" style="background:${areaColors[g.area]||'#4a7c6f'}"></div>
+        <span class="goal-title">${g.name}</span>
+        <span class="goal-pct">${pct}%</span>
+        <span class="goal-chevron">▶</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="goal-body">
+        ${g.timeline?`<p style="font-size:11px;color:var(--ink-l);margin-bottom:1rem">📅 ${g.timeline}</p>`:''}
+        ${g.projects.map(p=>{
+          const ppct=calcProjPct(p);
+          return `<div class="project-item ${p.open?'open':''}">
+            <div class="project-header" onclick="toggleProject(${g.id},${p.id})">
+              <span class="project-name">${p.name}</span>
+              <span class="project-pct">${ppct}% · ${p.tasks.filter(t=>t.done).length}/${p.tasks.length} tasks</span>
+            </div>
+            <div class="project-tasks">
+              ${p.tasks.map(t=>`
+                <div class="goal-task-item">
+                  <div class="check-box ${t.done?'done':''}" onclick="toggleGoalTask(${g.id},${p.id},${t.id})"></div>
+                  <span class="goal-task-text ${t.done?'done':''}">${t.text}</span>
+                </div>
+              `).join('')}
+              <div class="inline-add" style="margin-top:8px">
+                <input type="text" id="gtask-inp-${p.id}" placeholder="Add task..." onkeydown="if(event.key==='Enter')addGoalTask(${g.id},${p.id})">
+                <button onclick="addGoalTask(${g.id},${p.id})">Add</button>
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+        <div class="inline-add" style="margin-top:10px">
+          <input type="text" id="proj-inp-${g.id}" placeholder="Add project..." onkeydown="if(event.key==='Enter')addProject(${g.id})">
+          <button onclick="addProject(${g.id})">Add Project</button>
+        </div>
+        <button class="btn-icon" style="margin-top:10px;font-size:11px;color:var(--blush)" onclick="delGoal(${g.id})">✕ Remove goal</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== HEALTH ====================
+function logHealth(type, val, unit){
+  if(!val) return;
+  const logs = S.get('h_'+type) || [];
+  logs.unshift({id:Date.now(),val,unit,date:new Date().toISOString()});
+  S.set('h_'+type, logs.slice(0,60));
+  document.getElementById(type+'-val').value='';
+  renderHealth();
+  toast('Logged ✓');
+}
+
+function saveMentalNote(){
+  const text = document.getElementById('mental-note').value.trim();
+  if(!text) return;
+  const logs = S.get('h_mental') || [];
+  logs.unshift({id:Date.now(),text,date:new Date().toISOString()});
+  S.set('h_mental',logs.slice(0,60));
+  document.getElementById('mental-note').value='';
+  renderHealth();
+  toast('Note saved ✓');
+}
+
+function renderHealth(){
+  const types = ['weight','water','sleep','workout'];
+  const latest = {};
+  types.forEach(t=>{
+    const logs = S.get('h_'+t)||[];
+    latest[t] = logs[0]||null;
+    const el = document.getElementById(t+'-log');
+    if(el) el.innerHTML = logs.slice(0,5).map(l=>`
+      <div class="health-log-item">
+        <span>${l.val} ${l.unit}</span>
+        <span class="health-log-date">${fmtDate(l.date)}</span>
+      </div>`).join('') || '<p style="font-size:12px;color:var(--ink-l);padding:8px 0">No logs yet</p>';
+  });
+
+  // metrics
+  const mEl = document.getElementById('health-metrics');
+  if(mEl) mEl.innerHTML = [
+    {label:'Latest Weight',val:latest.weight?latest.weight.val+' kg':'—'},
+    {label:'Water Today',val:latest.water?latest.water.val+' gl':'—'},
+    {label:'Last Sleep',val:latest.sleep?latest.sleep.val+' hrs':'—'},
+    {label:'Last Workout',val:latest.workout?'✓':'—'},
+  ].map(m=>`<div class="metric-card"><div class="metric-label">${m.label}</div><div class="metric-val">${m.val}</div></div>`).join('');
+
+  // mental log
+  const mental = S.get('h_mental')||[];
+  const mlog = document.getElementById('mental-log');
+  if(mlog) mlog.innerHTML = mental.slice(0,5).map(m=>`
+    <div class="health-log-item" style="flex-direction:column;align-items:flex-start;gap:2px">
+      <span style="font-size:13px;color:var(--ink)">${m.text}</span>
+      <span class="health-log-date">${fmtDate(m.date)}</span>
+    </div>`).join('') || '';
+
+  // mood trend from morning logs
+  const moodMap={'😔':1,'😐':2,'🙂':3,'😊':4,'🌟':5};
+  const mLogs = S.get('morningLog')||[];
+  const trend = document.getElementById('mood-trend');
+  if(trend && mLogs.length){
+    const recent = mLogs.slice(0,7).reverse();
+    const maxH=50;
+    trend.innerHTML = recent.map(l=>{
+      const v=moodMap[l.mood]||3;
+      const h=Math.round((v/5)*maxH);
+      return `<div class="mood-bar" style="height:${h}px" title="${l.mood||''}"></div>`;
+    }).join('');
+  }
+
+  // alerts
+  const alerts=[];
+  const sleepLogs=S.get('h_sleep')||[];
+  if(sleepLogs.length && parseFloat(sleepLogs[0].val)<6) alerts.push('Sleep last logged under 6 hrs — rest up!');
+  if(!latest.water) alerts.push('No water logged today — stay hydrated 💧');
+  const aEl=document.getElementById('health-alerts');
+  if(aEl) aEl.innerHTML=alerts.map(a=>`<div class="alert-banner">⚠️ ${a}</div>`).join('');
+}
+
+// ==================== FINANCE ====================
+function finTab(tab, el){
+  document.querySelectorAll('.fin-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.fin-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('fin-'+tab).classList.add('active');
+  renderFinance();
+}
+
+function addExpense(){
+  const desc=document.getElementById('exp-desc').value.trim();
+  const amt=parseFloat(document.getElementById('exp-amt').value);
+  const cat=document.getElementById('exp-cat').value;
+  if(!desc||!amt) return;
+  const exps=S.get('expenses')||[];
+  exps.unshift({id:Date.now(),desc,amt,cat,date:new Date().toISOString()});
+  S.set('expenses',exps);
+  document.getElementById('exp-desc').value='';
+  document.getElementById('exp-amt').value='';
+  renderFinance();
+  toast('Expense added ✓');
+}
+
+function delExpense(id){
+  const exps=(S.get('expenses')||[]).filter(e=>e.id!==id);
+  S.set('expenses',exps);
+  renderFinance();
+}
+
+function saveBudget(){
+  const income=parseFloat(document.getElementById('budget-income').value)||0;
+  const budgets=S.get('budgets')||{};
+  budgets.income=income;
+  S.set('budgets',budgets);
+}
+
+function saveCatBudget(cat){
+  const val=parseFloat(document.getElementById('bcat-'+cat).value)||0;
+  const budgets=S.get('budgets')||{};
+  budgets[cat]=val;
+  S.set('budgets',budgets);
+  renderFinance();
+}
+
+function addSavingsGoal(){
+  const name=document.getElementById('sav-name').value.trim();
+  const target=parseFloat(document.getElementById('sav-target').value)||0;
+  const current=parseFloat(document.getElementById('sav-current').value)||0;
+  if(!name||!target) return;
+  const savs=S.get('savingsGoals')||[];
+  savs.unshift({id:Date.now(),name,target,current});
+  S.set('savingsGoals',savs);
+  document.getElementById('sav-name').value='';
+  document.getElementById('sav-target').value='';
+  document.getElementById('sav-current').value='';
+  renderFinance();
+  toast('Savings goal added ✓');
+}
+
+function updateSavings(id,val){
+  const savs=S.get('savingsGoals')||[];
+  const s=savs.find(s=>s.id===id);
+  if(s) s.current=parseFloat(val)||0;
+  S.set('savingsGoals',savs);
+  renderFinance();
+}
+
+function delSavings(id){
+  const savs=(S.get('savingsGoals')||[]).filter(s=>s.id!==id);
+  S.set('savingsGoals',savs);
+  renderFinance();
+}
+
+function renderFinance(){
+  const exps=S.get('expenses')||[];
+  const budgets=S.get('budgets')||{};
+  const now=new Date();
+  const thisMonth=exps.filter(e=>{const d=new Date(e.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();});
+  const totalSpent=thisMonth.reduce((s,e)=>s+e.amt,0);
+
+  // metrics
+  const fm=document.getElementById('fin-metrics');
+  if(fm) fm.innerHTML=[
+    {label:'Spent This Month',val:'₹'+Math.round(totalSpent).toLocaleString('en-IN')},
+    {label:'Income',val:budgets.income?'₹'+Math.round(budgets.income).toLocaleString('en-IN'):'Set income'},
+    {label:'Remaining',val:budgets.income?'₹'+Math.round(budgets.income-totalSpent).toLocaleString('en-IN'):'—'},
+    {label:'Transactions',val:thisMonth.length+''},
+  ].map(m=>`<div class="metric-card"><div class="metric-label">${m.label}</div><div class="metric-val" style="font-size:1.1rem">${m.val}</div></div>`).join('');
+
+  // expense list
+  const el=document.getElementById('expense-list');
+  if(el) el.innerHTML=exps.slice(0,30).map(e=>`
+    <div class="expense-item">
+      <span style="flex:1;font-size:13px;color:var(--ink)">${e.desc}</span>
+      <span class="expense-cat">${e.cat}</span>
+      <span class="expense-amt">₹${Math.round(e.amt).toLocaleString('en-IN')}</span>
+      <span class="expense-date">${fmtDate(e.date)}</span>
+      <button class="btn-icon" onclick="delExpense(${e.id})">✕</button>
+    </div>`).join('')||'<div class="empty"><span>💸</span>No expenses yet</div>';
+
+  // budget categories
+  const cats=['Food','Transport','Shopping','Health','Entertainment','Bills','Rent','Other'];
+  const bEl=document.getElementById('budget-categories');
+  if(bEl){
+    const bIncome=document.getElementById('budget-income');
+    if(bIncome&&budgets.income) bIncome.value=budgets.income;
+    bEl.innerHTML=cats.map(cat=>{
+      const limit=budgets[cat]||0;
+      const spent=thisMonth.filter(e=>e.cat===cat).reduce((s,e)=>s+e.amt,0);
+      const pct=limit?Math.min(100,Math.round((spent/limit)*100)):0;
+      const cls=pct>=100?'over':pct>=80?'warn':'';
+      return `<div class="budget-row">
+        <span class="budget-label">${cat}</span>
+        <div class="budget-bar-wrap"><div class="budget-bar-fill ${cls}" style="width:${pct}%"></div></div>
+        <span class="budget-amt">₹${Math.round(spent).toLocaleString('en-IN')} / <input type="number" id="bcat-${cat}" value="${limit||''}" placeholder="limit" style="width:60px;font-size:12px;padding:2px 4px;border:1px solid var(--border);border-radius:4px;background:var(--bg)" onchange="saveCatBudget('${cat}')"></span>
+      </div>`;
+    }).join('');
+  }
+
+  // category breakdown
+  const cbd=document.getElementById('fin-category-breakdown');
+  if(cbd){
+    const byCat={};
+    thisMonth.forEach(e=>{byCat[e.cat]=(byCat[e.cat]||0)+e.amt;});
+    if(!Object.keys(byCat).length){cbd.innerHTML='<p style="font-size:13px;color:var(--ink-l);padding:8px 0">No expenses this month yet</p>';}
+    else{cbd.innerHTML=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([cat,amt])=>{
+      const pct=totalSpent?Math.round((amt/totalSpent)*100):0;
+      return `<div class="budget-row">
+        <span class="budget-label">${cat}</span>
+        <div class="budget-bar-wrap"><div class="budget-bar-fill" style="width:${pct}%"></div></div>
+        <span class="budget-amt">₹${Math.round(amt).toLocaleString('en-IN')} (${pct}%)</span>
+      </div>`;
+    }).join('');}
+  }
+
+  // savings
+  const savs=S.get('savingsGoals')||[];
+  const sl=document.getElementById('savings-list');
+  if(sl) sl.innerHTML=savs.map(s=>{
+    const pct=Math.min(100,Math.round((s.current/s.target)*100));
+    return `<div class="savings-goal">
+      <div class="savings-name">${s.name}</div>
+      <div class="savings-meta">
+        <span>₹${Math.round(s.current).toLocaleString('en-IN')} saved</span>
+        <span>Goal: ₹${Math.round(s.target).toLocaleString('en-IN')}</span>
+        <span>${pct}%</span>
+      </div>
+      <div class="progress-bar" style="margin:0 0 8px"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="number" placeholder="Update saved amount" style="flex:1;font-size:12px;padding:6px 10px" onchange="updateSavings(${s.id},this.value)">
+        <button class="btn-icon" onclick="delSavings(${s.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('')||'<div class="empty"><span>💰</span>Add a savings goal above</div>';
+
+  // alerts
+  const alerts=[];
+  cats.forEach(cat=>{
+    const limit=budgets[cat];
+    if(!limit) return;
+    const spent=thisMonth.filter(e=>e.cat===cat).reduce((s,e)=>s+e.amt,0);
+    const pct=limit?Math.round((spent/limit)*100):0;
+    if(pct>=100) alerts.push(`${cat} is over budget (₹${Math.round(spent).toLocaleString('en-IN')} / ₹${Math.round(limit).toLocaleString('en-IN')})`);
+    else if(pct>=80) alerts.push(`${cat} at ${pct}% of budget — watch it`);
+  });
+  const aEl=document.getElementById('finance-alerts');
+  if(aEl) aEl.innerHTML=alerts.map(a=>`<div class="alert-banner">⚠️ ${a}</div>`).join('');
+}
+
+// ==================== VISION BOARD ====================
+function handleVisionUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const caption = document.getElementById('vision-caption').value.trim();
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const images = S.get('visionImages')||[];
+    images.unshift({id:Date.now(),src:ev.target.result,caption});
+    S.set('visionImages',images);
+    document.getElementById('vision-caption').value='';
+    document.getElementById('vision-file-input').value='';
+    renderVision();
+    toast('Image added to Vision Board ✓');
+  };
+  reader.readAsDataURL(file);
+}
+
+function delVisionImage(id){
+  const images=(S.get('visionImages')||[]).filter(i=>i.id!==id);
+  S.set('visionImages',images);
+  renderVision();
+}
+
+function renderVision(){
+  const images = S.get('visionImages')||[];
+  const el = document.getElementById('vision-grid');
+  if(!el) return;
+  if(!images.length){
+    el.innerHTML='<div class="empty" style="grid-column:1/-1"><span>🖼</span>Upload your first image — a place, a feeling, a dream</div>';
+    return;
+  }
+  el.innerHTML = images.map(img=>`
+    <div class="vision-item">
+      <img src="${img.src}" alt="${img.caption||'Vision'}">
+      ${img.caption?`<div class="vision-caption">${img.caption}</div>`:''}
+      <button class="vision-del" onclick="delVisionImage(${img.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+// ==================== TRAVEL ====================
+let travelFilter = 'all';
+
+function addTravel(){
+  const name = document.getElementById('travel-name').value.trim();
+  if(!name) return;
+  const notes = document.getElementById('travel-notes').value.trim();
+  const dates = document.getElementById('travel-dates').value.trim();
+  const status = document.getElementById('travel-status').value;
+  const list = S.get('travelList')||[];
+  list.unshift({id:Date.now(),name,notes,dates,status});
+  S.set('travelList',list);
+  document.getElementById('travel-name').value='';
+  document.getElementById('travel-notes').value='';
+  document.getElementById('travel-dates').value='';
+  renderTravel();
+  toast('Destination added ✓');
+}
+
+function cycleTravel(id){
+  const list = S.get('travelList')||[];
+  const item = list.find(i=>i.id===id);
+  if(!item) return;
+  const cycle = ['wishlist','planned','done'];
+  item.status = cycle[(cycle.indexOf(item.status)+1)%cycle.length];
+  S.set('travelList',list);
+  renderTravel();
+}
+
+function delTravel(id){
+  const list=(S.get('travelList')||[]).filter(i=>i.id!==id);
+  S.set('travelList',list);
+  renderTravel();
+}
+
+function filterTravel(f,el){
+  travelFilter=f;
+  document.querySelectorAll('#travel-filters .tag-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderTravel();
+}
+
+const statusEmoji={wishlist:'🌍',planned:'🗓',done:'✅'};
+const statusLabel={wishlist:'Wishlist',planned:'Planned',done:'Done'};
+
+function renderTravel(){
+  const list = S.get('travelList')||[];
+  const el = document.getElementById('travel-list');
+  if(!el) return;
+  const filtered = travelFilter==='all' ? list : list.filter(i=>i.status===travelFilter);
+  if(!filtered.length){el.innerHTML='<div class="empty"><span>✈️</span>Add your first destination above</div>';return;}
+  el.innerHTML = filtered.map(item=>`
+    <div class="travel-item">
+      <div class="travel-header">
+        <span class="travel-flag">${statusEmoji[item.status]}</span>
+        <span class="travel-name">${item.name}</span>
+        <span class="travel-status ${item.status}" onclick="cycleTravel(${item.id})" title="Click to change status">${statusLabel[item.status]}</span>
+        <button class="btn-icon" onclick="delTravel(${item.id})">✕</button>
+      </div>
+      ${item.notes?`<div class="travel-notes">${item.notes}</div>`:''}
+      ${item.dates?`<div class="travel-dates">📅 ${item.dates}</div>`:''}
+    </div>
+  `).join('');
+}
+
+// ==================== BUCKET LIST ====================
+let bucketFilter = 'all';
+let selectedRemDays = [];
+
+function addBucket(){
+  const text = document.getElementById('bucket-text').value.trim();
+  if(!text) return;
+  const cat = document.getElementById('bucket-cat').value;
+  const year = document.getElementById('bucket-year').value.trim();
+  const list = S.get('bucketList')||[];
+  list.unshift({id:Date.now(),text,cat,year,done:false,doneDate:null});
+  S.set('bucketList',list);
+  document.getElementById('bucket-text').value='';
+  document.getElementById('bucket-year').value='';
+  renderBucket();
+  toast('Added to bucket list ✓');
+}
+
+function toggleBucket(id){
+  const list = S.get('bucketList')||[];
+  const item = list.find(i=>i.id===id);
+  if(item){item.done=!item.done;item.doneDate=item.done?new Date().toISOString():null;}
+  S.set('bucketList',list);
+  renderBucket();
+  if(item&&item.done){
+    // auto-add as a win
+    const wins = S.get('wins')||[];
+    wins.unshift({id:Date.now(),text:'Bucket list: '+item.text,area:'Personal',date:new Date().toISOString()});
+    state.wins = wins;
+    S.set('wins',wins);
+    toast('Marked done + added to Wins Wall! 🎉');
+  }
+}
+
+function delBucket(id){
+  const list=(S.get('bucketList')||[]).filter(i=>i.id!==id);
+  S.set('bucketList',list);
+  renderBucket();
+}
+
+function filterBucket(f,el){
+  bucketFilter=f;
+  document.querySelectorAll('#sec-bucket .tag-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderBucket();
+}
+
+function renderBucket(){
+  const list = S.get('bucketList')||[];
+  const el = document.getElementById('bucket-list');
+  if(!el) return;
+  let filtered = list;
+  if(bucketFilter==='pending') filtered=list.filter(i=>!i.done);
+  if(bucketFilter==='done') filtered=list.filter(i=>i.done);
+  const pending=filtered.filter(i=>!i.done);
+  const done=filtered.filter(i=>i.done);
+  const sorted=[...pending,...done];
+  if(!sorted.length){el.innerHTML='<div class="empty"><span>🪣</span>What do you want to do before forever?</div>';return;}
+  el.innerHTML=`<div class="card">`+sorted.map(item=>`
+    <div class="bucket-item">
+      <div class="bucket-check ${item.done?'done':''}" onclick="toggleBucket(${item.id})"></div>
+      <div class="bucket-content">
+        <div class="bucket-text ${item.done?'done':''}">${item.text}</div>
+        <div class="bucket-meta">
+          <span class="bucket-cat">${item.cat}</span>
+          ${item.year?`<span class="bucket-year">By ${item.year}</span>`:''}
+          ${item.doneDate?`<span class="bucket-year">Done ${fmtDate(item.doneDate)}</span>`:''}
+        </div>
+      </div>
+      <button class="btn-icon" onclick="delBucket(${item.id})">✕</button>
+    </div>
+  `).join('')+'</div>';
+}
+
+// ==================== REMINDERS ====================
+const DEFAULT_REMINDERS = [
+  {id:'morning',label:'Morning check-in',time:'07:30',days:'Daily',on:false,custom:false},
+  {id:'evening',label:'Evening check-in',time:'21:00',days:'Daily',on:false,custom:false},
+  {id:'habits',label:'Habit check reminder',time:'20:00',days:'Daily',on:false,custom:false},
+  {id:'wins',label:'Log a win today',time:'18:00',days:'Weekdays',on:false,custom:false},
+];
+
+function toggleRemDay(el,day){
+  el.classList.toggle('active');
+  if(selectedRemDays.includes(day)) selectedRemDays=selectedRemDays.filter(d=>d!==day);
+  else selectedRemDays.push(day);
+}
+
+async function requestNotifPermission(){
+  if(!('Notification' in window)){toast('Notifications not supported in this browser');return false;}
+  if(Notification.permission==='granted') return true;
+  const perm = await Notification.requestPermission();
+  return perm==='granted';
+}
+
+function scheduleReminder(label,time,id){
+  const [h,m] = time.split(':').map(Number);
+  const now = new Date();
+  const target = new Date();
+  target.setHours(h,m,0,0);
+  if(target<=now) target.setDate(target.getDate()+1);
+  const delay = target-now;
+  const key = 'rem_timer_'+id;
+  if(window[key]) clearTimeout(window[key]);
+  window[key] = setTimeout(()=>{
+    if(Notification.permission==='granted'){
+      new Notification('Life OS — '+label,{body:'Time to check in!',icon:''});
+    }
+    scheduleReminder(label,time,id);
+  },delay);
+}
+
+function cancelReminder(id){
+  const key='rem_timer_'+id;
+  if(window[key]) clearTimeout(window[key]);
+}
+
+async function toggleDefaultReminder(id){
+  const reminders = S.get('defaultReminders') || DEFAULT_REMINDERS.map(r=>({...r}));
+  const rem = reminders.find(r=>r.id===id);
+  if(!rem) return;
+  if(!rem.on){
+    const ok = await requestNotifPermission();
+    if(!ok){toast('Please allow notifications in your browser');renderReminders();return;}
+    rem.on=true;
+    scheduleReminder(rem.label,rem.time,rem.id);
+    toast(`Reminder set for ${rem.time} ✓`);
+  } else {
+    rem.on=false;
+    cancelReminder(rem.id);
+    toast('Reminder turned off');
+  }
+  S.set('defaultReminders',reminders);
+  renderReminders();
+}
+
+async function addCustomReminder(){
+  const label = document.getElementById('rem-label').value.trim();
+  const time = document.getElementById('rem-time').value;
+  if(!label||!time){toast('Add a label and time');return;}
+  const days = selectedRemDays.length ? selectedRemDays.join(', ') : 'Daily';
+  const ok = await requestNotifPermission();
+  if(!ok){toast('Please allow notifications in your browser');return;}
+  const customs = S.get('customReminders')||[];
+  const id = 'custom_'+Date.now();
+  customs.unshift({id,label,time,days,on:true});
+  S.set('customReminders',customs);
+  scheduleReminder(label,time,id);
+  document.getElementById('rem-label').value='';
+  document.getElementById('rem-time').value='';
+  selectedRemDays=[];
+  document.querySelectorAll('#rem-days-picker .tag-pill').forEach(p=>p.classList.remove('active'));
+  renderReminders();
+  toast(`Reminder set for ${time} ✓`);
+}
+
+async function toggleCustomReminder(id){
+  const customs = S.get('customReminders')||[];
+  const rem = customs.find(r=>r.id===id);
+  if(!rem) return;
+  if(!rem.on){
+    const ok = await requestNotifPermission();
+    if(!ok){toast('Please allow notifications');return;}
+    rem.on=true;
+    scheduleReminder(rem.label,rem.time,rem.id);
+  } else {
+    rem.on=false;
+    cancelReminder(rem.id);
+  }
+  S.set('customReminders',customs);
+  renderReminders();
+}
+
+function delCustomReminder(id){
+  cancelReminder(id);
+  const customs=(S.get('customReminders')||[]).filter(r=>r.id!==id);
+  S.set('customReminders',customs);
+  renderReminders();
+}
+
+function renderReminders(){
+  const banner = document.getElementById('notif-status-banner');
+  if(banner){
+    const perm = 'Notification' in window ? Notification.permission : 'unsupported';
+    if(perm==='denied') banner.innerHTML='<div class="alert-banner">⚠️ Notifications blocked. Please allow them in your browser settings.</div>';
+    else if(perm==='default') banner.innerHTML='<div class="notif-banner">💡 Enable a reminder below to be asked for permission.</div>';
+    else banner.innerHTML='';
+  }
+
+  const savedDefaults = S.get('defaultReminders') || DEFAULT_REMINDERS.map(r=>({...r}));
+  const dlEl = document.getElementById('default-reminders-list');
+  if(dlEl) dlEl.innerHTML = savedDefaults.map(rem=>`
+    <div class="reminder-item">
+      <span class="reminder-time">${rem.time}</span>
+      <div style="flex:1">
+        <div class="reminder-label">${rem.label}</div>
+        <div class="reminder-days">${rem.days}</div>
+      </div>
+      <div class="reminder-toggle ${rem.on?'on':''}" onclick="toggleDefaultReminder('${rem.id}')"></div>
+    </div>
+  `).join('');
+
+  const customs = S.get('customReminders')||[];
+  const clEl = document.getElementById('custom-reminders-list');
+  if(clEl){
+    if(!customs.length){clEl.innerHTML='';return;}
+    clEl.innerHTML=`<div class="card"><div class="card-header"><span class="card-icon">⏰</span><span class="card-title">Your Reminders</span></div>`+
+    customs.map(rem=>`
+      <div class="reminder-item" style="padding:.75rem 0;background:transparent;border:none;border-bottom:1px solid var(--border)">
+        <span class="reminder-time">${rem.time}</span>
+        <div style="flex:1">
+          <div class="reminder-label">${rem.label}</div>
+          <div class="reminder-days">${rem.days}</div>
+        </div>
+        <div class="reminder-toggle ${rem.on?'on':''}" onclick="toggleCustomReminder('${rem.id}')"></div>
+        <button class="btn-icon" onclick="delCustomReminder('${rem.id}')">✕</button>
+      </div>
+    `).join('')+'</div>';
+  }
+
+  // restore active reminders on page load
+  savedDefaults.filter(r=>r.on).forEach(r=>scheduleReminder(r.label,r.time,r.id));
+  customs.filter(r=>r.on).forEach(r=>scheduleReminder(r.label,r.time,r.id));
+}
+
+// ==================== ANALYTICS ====================
+function renderAnalytics(){
+  const now = new Date();
+  const moodMap={'😔':1,'😐':2,'🙂':3,'😊':4,'🌟':5};
+  const mLogs = S.get('morningLog')||[];
+  const eLogs = S.get('eveningLog')||[];
+  const exps = S.get('expenses')||[];
+  const goals = S.get('goals')||[];
+  const habits = state.habits||[];
+  const wins = state.wins||[];
+
+  // ---- GLANCE STATS ----
+  const totalHabits = habits.length;
+  const activeStreaks = habits.filter(h=>h.streak>0).length;
+  const totalGoals = goals.length;
+  const goalsWithProgress = goals.filter(g=>calcGoalPct(g)>0).length;
+  const avgMood = mLogs.length ? (mLogs.slice(0,7).reduce((s,l)=>s+(moodMap[l.mood]||3),0)/Math.min(7,mLogs.length)).toFixed(1) : '—';
+  const thisMonthSpend = exps.filter(e=>{const d=new Date(e.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).reduce((s,e)=>s+e.amt,0);
+
+  const gs = document.getElementById('glance-stats');
+  if(gs) gs.innerHTML=[
+    {num:activeStreaks+'/'+totalHabits,label:'Active Streaks',sub:'habits on track'},
+    {num:avgMood==='—'?'—':avgMood+'/5',label:'Avg Mood',sub:'last 7 days'},
+    {num:goalsWithProgress+'/'+totalGoals,label:'Goals Active',sub:'with progress'},
+    {num:wins.length,label:'Wins Logged',sub:'total all time'},
+  ].map(s=>`<div class="stat-card"><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div><div class="stat-sub">${s.sub}</div></div>`).join('');
+
+  // ---- INSIGHTS ----
+  const insights=[];
+  const bestStreak = habits.reduce((best,h)=>h.streak>best?h.streak:best,0);
+  if(bestStreak>2) insights.push(`Your longest active streak is ${bestStreak} days — keep going!`);
+  if(mLogs.length>=3){
+    const recent3avg = mLogs.slice(0,3).reduce((s,l)=>s+(moodMap[l.mood]||3),0)/3;
+    const prev3 = mLogs.slice(3,6);
+    if(prev3.length){const prev3avg=prev3.reduce((s,l)=>s+(moodMap[l.mood]||3),0)/prev3.length;if(recent3avg>prev3avg) insights.push('Mood is trending upward lately.');}
+  }
+  if(wins.length>0){const lastWin=new Date(wins[0].date);const daysSince=Math.floor((now-lastWin)/(1000*60*60*24));if(daysSince===0) insights.push('You logged a win today — celebrate that!');else if(daysSince<3) insights.push(`Last win logged ${daysSince} day${daysSince>1?'s':''} ago. Keep spotting them.`);}
+  if(eLogs.length>=5){const avg=eLogs.slice(0,5).filter(e=>e.rating).reduce((s,e)=>s+e.rating,0)/(eLogs.slice(0,5).filter(e=>e.rating).length||1);if(avg>=4) insights.push('Your evening ratings have been great — you\'re doing well.');}
+  if(!insights.length) insights.push('Start checking in daily and insights will appear here.');
+  const il=document.getElementById('insights-list');
+  if(il) il.innerHTML=insights.map(i=>`<div class="insight-card"><div class="insight-text">${i}</div></div>`).join('');
+
+  // ---- ACTIVITY CALENDAR ----
+  const calEl=document.getElementById('activity-cal');
+  const calLabel=document.getElementById('cal-month-label');
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if(calLabel) calLabel.textContent=months[now.getMonth()]+' '+now.getFullYear();
+
+  const daysInMonth=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const firstDay=new Date(now.getFullYear(),now.getMonth(),1).getDay();
+
+  // build activity set: dates with any log
+  const activeDates=new Set();
+  mLogs.forEach(l=>{activeDates.add(new Date(l.date).toDateString());});
+  eLogs.forEach(l=>{activeDates.add(new Date(l.date).toDateString());});
+  habits.forEach(h=>{h.log.forEach(d=>activeDates.add(d));});
+  wins.forEach(w=>{activeDates.add(new Date(w.date).toDateString());});
+
+  if(calEl){
+    let cells='';
+    for(let i=0;i<firstDay;i++) cells+=`<div></div>`;
+    for(let d=1;d<=daysInMonth;d++){
+      const date=new Date(now.getFullYear(),now.getMonth(),d);
+      const ds=date.toDateString();
+      const isToday=d===now.getDate();
+      const hasActivity=activeDates.has(ds);
+      cells+=`<div class="cal-day ${hasActivity?'active':''} ${isToday?'today':''}"><span class="cal-day-num">${d}</span></div>`;
+    }
+    calEl.innerHTML=cells;
+  }
+  const legend=document.getElementById('cal-legend');
+  if(legend) legend.innerHTML=`<span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-l)"><span style="width:12px;height:12px;border-radius:3px;background:var(--sage);display:inline-block"></span>Active day</span><span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-l)"><span style="width:12px;height:12px;border-radius:3px;background:var(--sage-l);display:inline-block"></span>No activity</span>`;
+
+  // ---- HABIT HEATMAP ----
+  const heatEl=document.getElementById('habit-heatmap');
+  if(heatEl && habits.length){
+    const weeks=4;
+    const cols=weeks*7;
+    heatEl.innerHTML=habits.map(h=>{
+      let cells='';
+      for(let i=cols-1;i>=0;i--){
+        const d=new Date(now);d.setDate(d.getDate()-i);
+        const done=h.log.includes(d.toDateString());
+        cells+=`<div class="heatmap-cell ${done?'d5':''}" title="${d.toDateString()}"></div>`;
+      }
+      return `<div class="heatmap-row"><span class="heatmap-label">${h.name}</span>${cells}</div>`;
+    }).join('');
+  } else if(heatEl){heatEl.innerHTML='<p style="font-size:12px;color:var(--ink-l)">Add habits to see your heatmap</p>';}
+
+  // ---- MOOD CHART ----
+  const moodEl=document.getElementById('mood-chart');
+  const moodLabelEl=document.getElementById('mood-chart-labels');
+  if(moodEl){
+    const days14=[];
+    for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days14.push(d);}
+    const moodByDate={};
+    mLogs.forEach(l=>{const k=new Date(l.date).toDateString();if(!moodByDate[k])moodByDate[k]=moodMap[l.mood]||3;});
+    const maxH=70;
+    moodEl.innerHTML=days14.map(d=>{
+      const val=moodByDate[d.toDateString()]||0;
+      const h=val?Math.round((val/5)*maxH):4;
+      const color=val?'var(--sage)':'var(--sage-l)';
+      return `<div style="flex:1;height:${h}px;background:${color};border-radius:3px 3px 0 0;min-width:0" title="${val?val+'/5':'no data'}"></div>`;
+    }).join('');
+    if(moodLabelEl) moodLabelEl.innerHTML=days14.map((d,i)=>`<div style="flex:1;font-size:9px;color:var(--ink-l);text-align:center">${i%3===0?d.getDate():''}</div>`).join('');
+  }
+
+  // ---- GOALS PROGRESS ----
+  const gpEl=document.getElementById('goals-progress');
+  if(gpEl){
+    if(!goals.length){gpEl.innerHTML='<p style="font-size:12px;color:var(--ink-l)">No goals yet</p>';}
+    else gpEl.innerHTML=goals.map(g=>{
+      const pct=calcGoalPct(g);
+      return `<div class="chart-bar-row">
+        <span class="chart-bar-label" style="font-size:11px">${g.name.length>12?g.name.slice(0,12)+'…':g.name}</span>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${pct}%"></div></div>
+        <span class="chart-bar-val">${pct}%</span>
+      </div>`;
+    }).join('');
+  }
+
+  // ---- SPEND CHART ----
+  const spendEl=document.getElementById('spend-chart');
+  if(spendEl){
+    const weeklySpend=[0,0,0,0];
+    const monthStart=new Date(now.getFullYear(),now.getMonth(),1);
+    exps.filter(e=>new Date(e.date)>=monthStart).forEach(e=>{
+      const dayOfMonth=new Date(e.date).getDate();
+      const weekIdx=Math.min(3,Math.floor((dayOfMonth-1)/7));
+      weeklySpend[weekIdx]+=e.amt;
+    });
+    const maxSpend=Math.max(...weeklySpend,1);
+    spendEl.innerHTML=weeklySpend.map((amt,i)=>{
+      const pct=Math.round((amt/maxSpend)*100);
+      return `<div class="chart-bar-row">
+        <span class="chart-bar-label">Week ${i+1}</span>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${pct}%"></div></div>
+        <span class="chart-bar-val" style="width:70px">₹${Math.round(amt).toLocaleString('en-IN')}</span>
+      </div>`;
+    }).join('');
+  }
+
+  // ---- HEALTH TRENDS ----
+  const htEl=document.getElementById('health-trend-chart');
+  if(htEl){
+    const sleepLogs=S.get('h_sleep')||[];
+    const waterLogs=S.get('h_water')||[];
+    const avgSleep=sleepLogs.slice(0,7).length?( sleepLogs.slice(0,7).reduce((s,l)=>s+parseFloat(l.val),0)/sleepLogs.slice(0,7).length).toFixed(1):'—';
+    const avgWater=waterLogs.slice(0,7).length?(waterLogs.slice(0,7).reduce((s,l)=>s+parseFloat(l.val),0)/waterLogs.slice(0,7).length).toFixed(1):'—';
+    const workoutCount=(S.get('h_workout')||[]).filter(w=>{const d=new Date(w.date);return d.getMonth()===now.getMonth()}).length;
+    htEl.innerHTML=`
+      <div class="chart-bar-row"><span class="chart-bar-label">Avg sleep</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:${avgSleep!=='—'?Math.round((parseFloat(avgSleep)/10)*100):0}%"></div></div><span class="chart-bar-val">${avgSleep}h</span></div>
+      <div class="chart-bar-row"><span class="chart-bar-label">Avg water</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:${avgWater!=='—'?Math.round((parseFloat(avgWater)/10)*100):0}%"></div></div><span class="chart-bar-val">${avgWater}gl</span></div>
+      <div class="chart-bar-row"><span class="chart-bar-label">Workouts</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:${Math.min(100,workoutCount*5)}%"></div></div><span class="chart-bar-val">${workoutCount} this month</span></div>
+    `;
+  }
+}
+
+renderMorningRoutine();
+renderRoutine('evening');
+
+// reset routine daily
+const savedDate = S.get('morningRoutineDate');
+const today = new Date().toDateString();
+if(savedDate !== today){
+  state.morningRoutine.forEach(i=>i.done=false);
+  state.eveningRoutine.forEach(i=>i.done=false);
+  S.set('morningRoutine', state.morningRoutine);
+  S.set('eveningRoutine', state.eveningRoutine);
+}
+</script>
+</body>
+</html>
